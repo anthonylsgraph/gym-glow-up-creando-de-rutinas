@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Glow-Up: Programa de 12 Semanas</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1a1a2e;
+            background: #f8f9fa;
+        }
+        
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 20px auto;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            page-break-after: always;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Color Palette from Images */
+        :root {
+            --primary-blue: #5B8DEE;
+            --light-blue: #E8F0FF;
+            --dark-navy: #0D1B3D;
+            --soft-purple: #B5C7E8;
+            --warm-bg: #F5F7FB;
+            --accent-pink: #FFE5EC;
+        }
+        
+        /* Cover Page */
+        .cover {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--soft-purple) 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 40px;
+        }
+        
+        .cover h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .cover .subtitle {
+            font-size: 24px;
+            font-weight: 300;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+        
+        .cover .cta-button {
+            background: white;
+            color: var(--primary-blue);
+            padding: 18px 40px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: transform 0.3s;
+        }
+        
+        .cover .cta-button:hover {
+            transform: translateY(-2px);
+        }
+        
+        /* Content Pages */
+        .content-page {
+            padding: 50px 60px;
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--primary-blue);
+            margin-bottom: 40px;
+        }
+        
+        .page-number {
+            background: var(--light-blue);
+            color: var(--primary-blue);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+        }
+        
+        h2 {
+            color: var(--dark-navy);
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+        
+        h3 {
+            color: var(--primary-blue);
+            font-size: 24px;
+            margin: 30px 0 15px 0;
+        }
+        
+        /* Feature Cards */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .feature-card {
+            background: var(--light-blue);
+            border-radius: 20px;
+            padding: 30px 25px;
+            text-align: center;
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-blue);
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+        
+        .feature-card h4 {
+            color: var(--dark-navy);
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .feature-card p {
+            color: #5a5a5a;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        /* Timeline */
+        .timeline {
+            margin: 40px 0;
+        }
+        
+        .timeline-item {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .timeline-number {
+            background: var(--light-blue);
+            color: var(--primary-blue);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        
+        .timeline-content {
+            flex: 1;
+            padding-top: 5px;
+        }
+        
+        .timeline-content h4 {
+            color: var(--dark-navy);
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+        
+        .timeline-content p {
+            color: #666;
+            font-size: 15px;
+        }
+        
+        /* Stats Display */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .stat-box {
+            background: linear-gradient(135deg, var(--light-blue) 0%, white 100%);
+            border-radius: 15px;
+            padding: 30px 20px;
+            text-align: center;
+            border: 2px solid var(--soft-purple);
+        }
+        
+        .stat-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 16px;
+            color: var(--dark-navy);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .stat-description {
+            font-size: 13px;
+            color: #666;
+        }
+        
+        /* Testimonial */
+        .testimonial {
+            background: var(--light-blue);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            border-left: 5px solid var(--primary-blue);
+        }
+        
+        .testimonial-icon {
+            font-size: 36px;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            color: var(--dark-navy);
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        
+        .testimonial-author {
+            color: #666;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        /* Checklist */
+        .checklist {
+            background: white;
+            border: 2px solid var(--light-blue);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+        
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--primary-blue);
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+        
+        /* Workout Table */
+        .workout-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .workout-table thead {
+            background: var(--primary-blue);
+            color: white;
+        }
+        
+        .workout-table th,
+        .workout-table td {
+            padding: 15px;
+            text-align: left;
+        }
+        
+        .workout-table tbody tr {
+            border-bottom: 1px solid #eee;
+        }
+        
+        .workout-table tbody tr:hover {
+            background: var(--light-blue);
+        }
+        
+        /* Progress Tracker */
+        .progress-bar {
+            background: #e0e0e0;
+            border-radius: 20px;
+            height: 12px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, var(--primary-blue), var(--soft-purple));
+            height: 100%;
+            border-radius: 20px;
+            transition: width 0.3s;
+        }
+        
+        /* Benefits Icons */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .benefit-item {
+            display: flex;
+            gap: 15px;
+            align-items: start;
+        }
+        
+        .benefit-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--light-blue);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        
+        .benefit-text h5 {
+            color: var(--dark-navy);
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        
+        .benefit-text p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        /* Footer */
+        .page-footer {
+            position: absolute;
+            bottom: 30px;
+            left: 60px;
+            right: 60px;
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+        }
+        
+        @media print {
+            .page {
+                margin: 0;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- PORTADA -->
+    <div class="page cover">
+        <div style="max-width: 600px;">
+            <h1>Gym Glow-Up</h1>
+            <div class="subtitle">Programa de Fuerza y Esculpir de 12 Semanas para Mujeres Como Tú</div>
+            <p style="font-size: 18px; margin: 30px 0;">Beneficios y resultados reales para mujeres como tú. Es hora de transformar tu cuerpo, mente y energía con un programa diseñado específicamente para tus necesidades.</p>
+            <a href="#" class="cta-button">¡Empieza tu Glow-Up Hoy!</a>
+        </div>
+    </div>
+
+    <!-- PÁGINA 1: CARACTERÍSTICAS PRINCIPALES -->
+    <div class="page content-page">
+        <div class="page-header">
+            <h2>¿Por Qué Este Programa?</h2>
+            <div class="page-number">1</div>
+        </div>
+        
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">👤</div>
+                <h4>Accesible Para Tu Vida</h4>
+                <p>Solo 30-45 minutos al día. Diseñado para mujeres con agendas ocupadas que necesitan resultados sin sacrificar todo su tiempo.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">💚</div>
+                <h4>Sostenible Sin Burnout</h4>
+                <p>Olvídate de las rutinas extremas. Este programa respeta tu cuerpo y energía, construyendo hábitos que duran para siempre.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">💪</div>
+                <h4>Personalizado Para Mujeres</h4>
+                <p>Cada ejercicio está optimizado para el cuerpo femenino, enfocándose en fuerza funcional y curvas naturales.</p>
+            </div>
+        </div>
+        
+        <h3>Tu Viaje de Transformación en 4 Fases</h3>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-number">1</div>
+                <div class="timeline-content">
+                    <h4>Semana 1-3</h4>
+                    <p>Activación muscular y técnica perfecta</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-number">2</div>
+                <div class="timeline-content">
+                    <h4>Semana 4-6</h4>
+                    <p>Primeros resultados visibles en espejo</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-number">3</div>
+                <div class="timeline-content">
+                    <h4>Semana 7-9</h4>
+                    <p>Definición marcada y curvas esculturadas</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-number">4</div>
+                <div class="timeline-content">
+                    <h4>Semana 10-12</h4>
+                    <p>Transformación completa y fortaleza total</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="page-footer">
+            Gym Glow-Up © 2025 | Página 1
+        </div>
+    </div>
+
+    <!-- PÁGINA 2: RESULTADOS ESPERADOS -->
+    <div class="page content-page">
+        <div class="page-header">
+            <h2>Resultados Que Puedes Esperar</h2>
+            <div class="page-number">2</div>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-number">-5kg</div>
+                <div class="stat-label">Pérdida de Grasa Promedio</div>
+                <div class="stat-description">Reducción sostenible sin dietas extremas</div>
+            </div>
+            
+            <div class="stat-box">
+                <div class="stat-number">+2-3kg</div>
+                <div class="stat-label">Ganancia de Músculo</div>
+                <div class="stat-description">Curvas tonificadas y definidas</div>
+            </div>
+            
+            <div class="stat-box">
+                <div class="stat-number">12</div>
+                <div class="stat-label">Semanas Totales</div>
+                <div class="stat-description">De transformación visible y medible</div>
+            </div>
+        </div>
+        
+        <div class="testimonial">
+            <div class="testimonial-icon">💬</div>
+            <div class="testimonial-text">
+                "Perdí 4kg de grasa y gané las curvas con las que siempre soñé. Me siento más fuerte que nunca. ¡Este programa cambió mi vida!"
+            </div>
+            <div class="testimonial-author">— Ana, 28 años, México</div>
+        </div>
+        
+        <h3>Datos Verificados</h3>
+        <p style="margin: 20px 0; color: #666;">Basado en más de 100 usuarias reales que completaron el programa de 12 semanas. Los resultados reflejan cambios medibles y sostenibles en el tiempo.</p>
+        
+        <div class="benefits-grid">
+            <div class="benefit-item">
+                <div class="benefit-icon">✨</div>
+                <div class="benefit-text">
+                    <h5>Confianza +50%</h5>
+                    <p>Autoestima corporal transformada</p>
+                </div>
+            </div>
+            
+            <div class="benefit-item">
+                <div class="benefit-icon">😴</div>
+                <div class="benefit-text">
+                    <h5>Sueño Profundo</h5>
+                    <p>1 hora más de recuperación</p>
+                </div>
+            </div>
+            
+            <div class="benefit-item">
+                <div class="benefit-icon">⚡</div>
+                <div class="benefit-text">
+                    <h5>Energía Explosiva</h5>
+                    <p>Vitalidad todo el día</p>
+                </div>
+            </div>
+            
+            <div class="benefit-item">
+                <div class="benefit-icon">👥</div>
+                <div class="benefit-text">
+                    <h5>Comunidad Activa</h5>
+                    <p>Apoyo constante y motivación</p>
+                </div>
+            </div>
+            
+            <div class="benefit-item">
+                <div class="benefit-icon">🌱</div>
+                <div class="benefit-text">
+                    <h5>Fuerza Real</h5>
+                    <p>Tonificación visible en semanas</p>
+                </div>
+            </div>
+            
+            <div class="benefit-item">
+                <div class="benefit-icon">🍽️</div>
+                <div class="benefit-text">
+                    <h5>Bonus Nutrición</h5>
+                    <p>Guías complementarias incluidas</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="page-footer">
+            Gym Glow-Up © 2025 | Página 2
+        </div>
+    </div>
+
+    <!-- PÁGINA 3: METODOLOGÍA -->
+    <div class="page content-page">
+        <div class="page-header">
+            <h2>Cómo Funciona el Programa</h2>
+            <div class="page-number">3</div>
+        </div>
+        
+        <h3>Técnicas Avanzadas de Recuperación</h3>
+        
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🧘</div>
+                <h4>Foam Rolling Guiado</h4>
+                <p>Técnicas específicas para liberar tensión muscular y acelerar recuperación entre sesiones.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">📅</div>
+                <h4>Semanas de Deload</h4>
+                <p>Períodos estratégicos de menor intensidad para permitir que tus músculos se adapten y crezcan más fuertes.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">💚</div>
+                <h4>Menos Dolor, Más Gains</h4>
+                <p>Recuperación optimizada significa progreso sostenible sin lesiones ni agotamiento extremo.</p>
+            </div>
+        </div>
+        
+        <h3>Transforma Tu Mente</h3>
+        <p style="margin: 20px 0; color: #666; font-size: 15px;">El gym es tu santuario para construir confianza inquebrantable. Cada repetición es una afirmación de tu fuerza interior.</p>
+        
+        <div class="checklist">
+            <div class="checklist-item">
+                <div class="checkbox"></div>
+                <span><strong>Journal Prompts Semanales:</strong> Reflexiones guiadas para conectar con tu progreso emocional y mental</span>
+            </div>
+            
+            <div class="checklist-item">
+                <div class="checkbox"></div>
+                <span><strong>De "No Puedo" a "Soy Imparable":</strong> Reprograma tus creencias limitantes con cada logro físico</span>
+            </div>
+            
+            <div class="checklist-item">
+                <div class="checkbox"></div>
+                <span><strong>Confianza Que Irradia:</strong> Lleva esa fuerza del gym a cada área de tu vida</span>
+            </div>
+        </div>
+        
+        <h3>Progresión Medible</h3>
+        <p style="margin: 15px 0; color: #666; font-size: 14px;">Semana 4 - Fuerza en Desarrollo</p>
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: 33%;"></div>
+        </div>
+        
+        <p style="margin: 15px 0; color: #666; font-size: 14px;">Semana 8 - Definición Visible</p>
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: 67%;"></div>
+        </div>
+        
+        <p style="margin: 15px 0; color: #666; font-size: 14px;">Semana 12 - Transformación Completa</p>
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: 100%;"></div>
+        </div>
+        
+        <div class="page-footer">
+            Gym Glow-Up © 2025 | Página 3
+        </div>
+    </div>
+
+    <!-- PÁGINA 4: SEMANA 1 EJEMPLO -->
+    <div class="page content-page">
+        <div class="page-header">
+            <h2>Semana 1: Activación y Base</h2>
+            <div class="page-number">4</div>
+        </div>
+        
+        <h3>Día 1: Tren Inferior (Fundamentos)</h3>
+        
+        <table class="workout-table">
+            <thead>
+                <tr>
+                    <th>Ejercicio</th>
+                    <th>Series</th>
+                    <th>Repeticiones</th>
+                    <th>Descanso</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Sentadilla con Barra</td>
+                    <td>3</td>
+                    <td>10-12</td>
+                    <td>90 seg</td>
+                </tr>
+                <tr>
+                    <td>Peso Muerto Rumano</td>
+                    <td>3</td>
+                    <td>10</td>
+                    <td>90 seg</td>
+                </tr>
+                <tr>
+                    <td>Zancadas Alternas</td>
+                    <td>3</td>
+                    <td>12/pierna</td>
+                    <td>60 seg</td>
+                </tr>
+                <tr>
+                    <td>Hip Thrust</td>
+                    <td>3</td>
+                    <td>15</td>
+                    <td>60 seg</td>
+                </tr>
+                <tr>
+                    <td>Plancha</td>
+                    <td>3</td>
+                    <td>30 seg</td>
+                    <td>45 seg</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div style="background: var(--accent-pink); border-radius: 15px; padding: 20px; margin: 25px 0;">
+            <h4 style="color: var(--dark-navy); margin-bottom: 10px;">💡 Tip de la Semana</h4>
+            <p style="color: #666;">Esta semana enfócate en perfeccionar la forma de cada ejercicio. Es mejor menos peso con técnica perfecta que más peso con mala postura. Tu cuerpo te lo agradecerá.</p>
+        </div>
+        
+        <h3>Calentamiento Esencial (10 minutos)</h3>
+        <div class="checklist">
+            <div class="checklist-item">
+                <div class="checkbox"></div>
+                <span>5 min cardio ligero (caminata, bici estática)</span>
+            </div>
+            <div class="checklist-item">
+                <div class="checkbox"></div>
+                <span>Movilidad de cadera: 10 círculos por lado</span>
+            </div>
+            <div class="checklist-item">
+                <div class="checkbox"></div>
+                <span>Sentadillas con peso corporal: 15 repeticiones</span>
+            </div>
+            <div class="checklist-item">
+                <div class="checkbox"></div>
+                <span>Activación glúteos: 20 puentes de cadera</span>
+            </div>
+        </div>
+        
+        <div class="page-footer">
+            Gym Glow-Up © 2025 | Página 4
+        </div>
+    </div>
+
+    <!-- PÁGINA 5: TRACKER PERSONAL -->
+    <div class="page content-page">
+        <div class="page-header">
+            <h2>Mi Tracker de Progreso</h2>
+            <div class="page-number">5</div>
+        </div>
+        
+        <h3>Mediciones Iniciales (Antes de empezar)</h3>
+        
+        <div style="background: white; border: 2px solid var(--light-blue); border-radius: 15px; padding: 30px; margin: 20px 0;">
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+                <div>
+                    <label style="display: block; color: var(--dark-navy); font-weight: 600; margin-bottom: 8px;">Fecha de inicio:</label>
+                    <div style="border-bottom: 2px solid var(--primary-blue); padding: 10px 0;"></div>
+                </div>
+                <div>
+                    <label style="display: block; color: var(--dark-navy); font-weight: 600; margin-bottom: 8px;">Peso actual:</label>
+                    <div style="border-bottom: 2px solid var(--primary-blue); padding: 10px 0;"></div>
+                </div>
+                <div>
+                    <label style="display: block; color: var(--dark-navy); font-weight: 600; margin-bottom: 8px;">Cintura (cm):</label>
+                    <div style="border-bottom: 2px solid var(--primary-blue); padding: 10px 0;"></div>
+                </div>
+                <div>
+                    <label style="display: block; color: var(--dark-navy); font-weight: 600; margin-bottom: 8px;">Cadera (cm):</label>
+                    <div style="border-bottom: 2px solid var(--primary-blue); padding: 10px 0;"></div>
+                </div>
+                <div>
+                    <label style="display: block; color: var(--dark-navy); font-weight: 600; margin-bottom: 8px;">Muslos (cm):</label>
+                    <div style="border-bottom: 2px solid var(--primary-blue); padding: 10px 0;"></div>
+                </div>
+                <div>
+                    <label style="display: block; color: var(--dark-navy); font-weight: 600; margin-bottom: 8px;">Brazos (cm):</label>
+                    <div style="border-bottom: 2px solid var(--primary-blue); padding: 10px 0;"></div>
+                </div>
+            </div>
+        </div>
+        
+        <h3>Mi "Por Qué" (Journal Inicial)</h3>
+        <div style="background: var(--light-blue); border-radius: 15px; padding: 25px; margin: 20px 0; min-height: 200px;">
+            <p style="color: #666; font-style: italic; margin-bottom: 15px;">¿Por qué quiero hacer este glow-up? ¿Cómo me quiero sentir en 12 semanas?</p>
+            <div style="border-bottom: 1px solid #ccc; margin: 10px 0; padding: 8px 0;"></div>
+            <div style="border-bottom: 1px solid #ccc; margin: 10px 0; padding: 8px 0;"></div>
+            <div style="border-bottom: 1px solid #ccc; margin: 10px 0; padding: 8px 0;"></div>
+            <div style="border-bottom: 1px solid #ccc; margin: 10px 0; padding: 8px 0;"></div>
+            <div style="border-bottom: 1px solid #ccc; margin: 10px 0; padding: 8px 0;"></div>
+        </div>
+        
+        <h3>Niveles de Energía Comparados</h3>
+        <div style="margin: 30px 0;">
+            <p style="color: #666; margin-bottom: 15px;">Marca tu nivel de energía actual (1-10) en cada momento del día:</p>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px;">
+                <div style="text-align: center;">
+                    <div style="background: var(--light-blue); padding: 20px; border-radius: 12px;">
+                        <div style="font-weight: 600; color: var(--dark-navy); margin-bottom: 10px;">Mañana</div>
+                        <div style="font-size: 32px; color: var(--primary-blue);">___</div>
+                    </div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="background: var(--light-blue); padding: 20px; border-radius: 12px;">
+                        <div style="font-weight: 600; color: var(--dark-navy); margin-bottom: 10px;">Mediodía</div>
+                        <div style="font-size: 32px; color: var(--primary-blue);">___</div>
+                    </div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="background: var(--light-blue); padding: 20px; border-radius: 12px;">
+                        <div style="font-weight: 600; color: var(--dark-navy); margin-bottom: 10px;">Tarde</div>
+                        <div style="font-size: 32px; color: var(--primary-blue);">___</div>
+                    </div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="background: var(--light-blue); padding: 20px; border-radius: 12px;">
+                        <div style="font-weight: 600; color: var(--dark-navy); margin-bottom: 10px;">Noche</div>
+                        <div style="font-size: 32px; color: var(--primary-blue);">___</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="page-footer">
+            Gym Glow-Up © 2025 | Página 5
+        </div>
+    </div>
+
+    <!-- PÁGINA 6: SEMANA 4-6 OVERVIEW -->
+    <div class="page content-page">
+        <div class="page-header">
+            <h2>Fase 2: Semanas 4-6 - Potencia Visible</h2>
+            <div class="page-number">6</div>
+        </div>
+        
+        <p style="font-size: 16px; color: #666; margin-bottom: 30px;">¡Felicidades por completar las primeras 3 semanas! Ahora es momento de intensificar y ver resultados reales en el espejo.</p>
+        
+        <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr); margin: 30px 0;">
+            <div style="background: var(--light-blue); border-radius: 15px; padding: 25px; text-align: center;">
+                <div style="font-size: 48px; margin-bottom: 10px;">50%</div>
+                <div style="color: var(--dark-navy); font-weight: 600; font-size: 14px;">Aumento en Squats</div>
+                <div style="color: #666; font-size: 12px; margin-top: 5px;">De 20kg a 30kg en barra</div>
+            </div>
+            
+            <div style="background: var(--light-blue); border-radius: 15px; padding: 25px; text-align: center;">
+                <div style="font-size: 48px; margin-bottom: 10px;">40%</div>
+                <div style="color: var(--dark-navy); font-weight: 600; font-size: 14px;">Mejora en Deadlifts</div>
+                <div style="color: #666; font-size: 12px; margin-top: 5px;">Levanta más con mejor técnica</div>
+            </div>
+            
+            <div style="background: var(--light-blue); border-radius: 15px; padding: 25px; text-align: center;">
+                <div style="font-size: 48px; margin-bottom: 10px;">35%</div>
+                <div style="color: var(--dark-navy); font-weight: 600; font-size: 14px;">Fuerza en Upper Body</div>
+                <div style="color: #666; font-size: 12px; margin-top: 5px;">Brazos y espalda tonificados</div>
+            </div>
+        </div>
+        
+        <h3>Nuevos Componentes en Esta Fase</h3>
+        
+        <div class="benefits-grid">
+            <div class="benefit-item">
+                <div class="benefit-icon">🔥</div>
+                <div class="benefit-text">
+                    <h5>HIIT Integrado</h5>
+                    <p>15 minutos de cardio intenso 2x por semana para maximizar quema de grasa</p>
+                </div>
+            </div>
+            
+            <div class="benefit-item">
+                <div class="benefit-icon">⚡</div>
+                <div class="benefit-text">
+                    <h5>Superseries</h5>
+                    <p>Combina ejercicios para mayor eficiencia y quema calórica</p>
+                </div>
+            </div>
+            
+            <div class="benefit-item">
+                <div class="benefit-icon">📈</div>
+                <div class="benefit-text">
+                    <h5>Progresión Lineal</h5>
+                    <p>Aumenta 2.5kg cada semana en ejercicios principales</p>
+                </div>
+            </div>
+            
+            <div class="benefit-item">
+                <div class="benefit-icon">🧘</div>
+                <div class="benefit-text">
+                    <h5>Foam Rolling</h5>
+                    <p>10 minutos post-workout para recuperación óptima</p>
+                </div>
+            </div>
+        </div>
+        
+        <h3>Día de Ejemplo: Semana 5 - Tren Superior</h3>
+        
+        <table class="workout-table">
+            <thead>
+                <tr>
+                    <th>Ejercicio</th>
+                    <th>Series</th>
+                    <th>Repeticiones</th>
+                    <th>Peso Objetivo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Press de Banca</td>
+                    <td>4</td>
+                    <td>8-10</td>
+                    <td>15-20kg</td>
+                </tr>
+                <tr>
+                    <td>Remo con Barra</td>
+                    <td>4</td>
+                    <td>10</td>
+                    <td>20-25kg</td>
+                </tr>
+                <tr>
+                    <td>Press Militar</td>
+                    <td>3</td>
+                    <td>10</td>
+                    <td>10-12kg</td>
+                </tr>
+                <tr>
+                    <td>Curl de Bíceps</td>
+                    <td>3</td>
+                    <td>12</td>
+                    <td>6-8kg</td>
+                </tr>
+                <tr>
+                    <td>Tríceps en Polea</td>
+                    <td>3</td>
+                    <td>12</td>
+                    <td>15-20kg</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="page-footer">
+            Gym Glow-Up © 2025 | Página 6
+        </div>
+    </div>
+
+    <!-- PÁGINA 7: SEMANAS 7-9 ESCULPIR -->
+    <div class="page content-page">
+        <div class="page-header">
+            <h2>Fase 3: Semanas 7-9 - Definición Marcada</h2>
+            <div class="page-number">7</div>
+        </div>
+        
+        <p style="font-size: 16px; color: #666; margin-bottom: 25px;">¡Estás en el punto dulce! Ahora vamos a esculpir esas curvas que has estado construyendo.</p>
+        
+        <h3>Enfoque Glúteos y Curvas</h3>
+        
+        <div style="background: linear-gradient(135deg, var(--light-blue) 0%, var(--accent-pink) 100%); border-radius: 20px; padding: 30px; margin: 25px 0;">
+            <h4 style="color: var(--dark-navy); margin-bottom: 15px; font-size: 20px;">🍑 Especialización Glúteos</h4>
+            <p style="color: #444; line-height: 1.7;">Esta fase incluye 2 días completos dedicados a glúteos con variaciones avanzadas: hip thrusts con pausa, Bulgarian split squats, abductores con banda, y glute bridges con pulso.</p>
+        </div>
+        
+        <h3>Workout Semana 8: Glúteos Power</h3>
+        
+        <table class="workout-table">
+            <thead>
+                <tr>
+                    <th>Ejercicio</th>
+                    <th>Series</th>
+                    <th>Reps</th>
+                    <th>Técnica Especial</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Hip Thrust con Pausa</td>
+                    <td>4</td>
+                    <td>12</td>
+                    <td>2 seg pausa arriba</td>
+                </tr>
+                <tr>
+                    <td>Bulgarian Split Squat</td>
+                    <td>4</td>
+                    <td>10/pierna</td>
+                    <td>Tempo lento 3-1-3</td>
+                </tr>
+                <tr>
+                    <td>Peso Muerto Sumo</td>
+                    <td>4</td>
+                    <td>10</td>
+                    <td>Apertura amplia</td>
+                </tr>
+                <tr>
+                    <td>Abductores con Banda</td>
+                    <td>3</td>
+                    <td>20</td>
+                    <td>Banda resistencia media</td>
+                </tr>
+                <tr>
+                    <td>Glute Bridge Pulsos</td>
+                    <td>3</td>
+                    <td>30</td>
+                    <td>Contracciones rápidas</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <h3>Mindset Checkpoint</h3>
+        
+        <div class="checklist">
+            <div class="checklist-item">
+                <div class="checkbox"></div>
+                <span>He notado cambios físicos en: ___________________________</span>
+            </div>
+            <div class="checklist-item">
+                <div class="checkbox"></div>
+                <span>Me siento más fuerte cuando: ___________________________</span>
+            </div>
+            <div class="checklist-item">
+                <div class="checkbox"></div>
+                <span>Mi mayor logro hasta ahora es: ___________________________</span>
+            </div>
+            <div class="checklist-item">
+                <div class="checkbox"></div>
+                <span>Una persona me ha dicho: ___________________________</span>
+            </div>
+        </div>
+        
+        <div style="background: var(--accent-pink); border-radius: 15px; padding: 25px; margin: 30px 0;">
+            <h4 style="color: var(--dark-navy); margin-bottom: 12px;">💪 Momento de Celebración</h4>
+            <p style="color: #666; line-height: 1.6;">Tómate una foto de progreso esta semana. Compara con tu foto inicial. Los cambios son REALES, incluso si tu mente aún no los procesa completamente. ¡Estás increíble!</p>
+        </div>
+        
+        <div class="page-footer">
+            Gym Glow-Up © 2025 | Página 7
+        </div>
+    </div>
+
+    <!-- PÁGINA 8: SEMANAS 10-12 FINAL -->
+    <div class="page content-page">
+        <div class="page-header">
+            <h2>Fase 4: Semanas 10-12 - Tu Mejor Versión</h2>
+            <div class="page-number">8</div>
+        </div>
+        
+        <p style="font-size: 16px; color: #666; margin-bottom: 25px;">¡Última fase! Aquí consolidamos todo lo que has construido y alcanzamos tu máximo potencial.</p>
+        
+        <h3>Semana 10-11: Peak Performance</h3>
+        
+        <div class="feature-grid" style="grid-template-columns: repeat(2, 1fr);">
+            <div class="feature-card">
+                <div class="feature-icon">💎</div>
+                <h4>Máxima Intensidad</h4>
+                <p>Alcanza tus pesos más altos con técnica perfecta. Cada rep cuenta.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h4>Refinamiento</h4>
+                <p>Pulimos cada detalle: postura, activación, conexión mente-músculo.</p>
+            </div>
+        </div>
+        
+        <h3>Semana 12: Deload y Mantenimiento</h3>
+        
+        <div style="background: var(--light-blue); border-radius: 15px; padding: 25px; margin: 25px 0;">
+            <h4 style="color: var(--dark-navy); margin-bottom: 15px;">¿Por qué Deload?</h4>
+            <p style="color: #666; line-height: 1.7; margin-bottom: 15px;">Después de 11 semanas intensas, tu cuerpo NECESITA recuperación activa. Reducimos volumen e intensidad en 40% para permitir adaptación completa.</p>
+            
+            <div style="margin-top: 20px;">
+                <p style="color: var(--primary-blue); font-weight: 600; margin-bottom: 10px;">Estructura Semana 12:</p>
+                <ul style="color: #666; padding-left: 20px; line-height: 1.8;">
+                    <li>3 entrenamientos ligeros (vs 5 habituales)</li>
+                    <li>Pesos reducidos 40%</li>
+                    <li>Enfoque en movilidad y flexibilidad</li>
+                    <li>Yoga o pilates 2x esta semana</li>
+                </ul>
+            </div>
+        </div>
+        
+        <h3>Plan Post-Programa</h3>
+        
+        <table class="workout-table">
+            <thead>
+                <tr>
+                    <th>Opción</th>
+                    <th>Descripción</th>
+                    <th>Para Quién</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Mantenimiento</strong></td>
+                    <td>3 workouts/semana para mantener resultados</td>
+                    <td>Si estás feliz donde estás</td>
+                </tr>
+                <tr>
+                    <td><strong>Ciclo 2</strong></td>
+                    <td>Repite el programa con pesos mayores</td>
+                    <td>Quieres más fuerza y definición</td>
+                </tr>
+                <tr>
+                    <td><strong>Especialización</strong></td>
+                    <td>Enfócate en un área específica</td>
+                    <td>Tienes metas muy específicas</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div style="background: linear-gradient(135deg, var(--primary-blue) 0%, var(--soft-purple) 100%); border-radius: 20px; padding: 30px; margin: 30px 0; color: white; text-align: center;">
+            <h3 style="color: white; margin-bottom: 15px; font-size: 24px;">🎉 ¡Lo Lograste!</h3>
+            <p style="font-size: 16px; line-height: 1.7; opacity: 0.95;">12 semanas de dedicación, sudor y crecimiento. Eres más fuerte, más segura y más poderosa. Este es solo el comienzo de tu nueva vida.</p>
+        </div>
+        
+        <div class="page-footer">
+            Gym Glow-Up © 2025 | Página 8
+        </div>
+    </div>
+
+    <!-- PÁGINA 9: NUTRICIÓN BONUS -->
+    <div class="page content-page">
+        <div class="page-header">
+            <h2>Bonus: Nutrición Gym-Fuel</h2>
+            <div class="page-number">9</div>
+        </div>
+        
+        <p style="font-size: 16px; color: #666; margin-bottom: 25px;">No necesitas dieta extrema. Solo combustible inteligente que apoye tu entrenamiento.</p>
+        
+        <h3>5 Principios Fundamentales</h3>
+        
+        <div class="benefits-grid">
+            <div class="benefit-item">
+                <div class="benefit-icon">🥩</div>
+                <div class="benefit-text">
+                    <h5>Proteína en Cada Comida</h5>
+                    <p>1.6-2g por kg de peso corporal diario para construir músculo</p>
+                </div>
+            </div>
+            
+            <div class="benefit-item">
+                <div class="benefit-icon">💧</div>
+                <div class="benefit-text">
+                    <h5>Hidratación Constante</h5>
+                    <p>3 litros de agua al día mínimo, más en días de entrenamiento</p>
+                </div>
+            </div>
+            
+            <div class="benefit-item">
+                <div class="benefit-icon">🍠</div>
+                <div class="benefit-text">
+                    <h5>Carbos Pre-Workout</h5>
+                    <p>Energía limpia 1-2 horas antes: avena, plátano, batata</p>
+                </div>
+            </div>
+            
+            <div class="benefit-item">
+                <div class="benefit-icon">🥑</div>
+                <div class="benefit-text">
+                    <h5>Grasas Saludables</h5>
+                    <p>Aguacate, nueces, aceite de oliva para hormonas óptimas</p>
+                </div>
+            </div>
+        </div>
+        
+        <h3>Snacks High-Protein (Recetas Rápidas)</h3>
+        
+        <div style="display: grid; grid-template-columns: 1fr; gap: 20px; margin: 25px 0;">
+            <div style="background: var(--light-blue); border-radius: 15px; padding: 25px;">
+                <h4 style="color: var(--dark-navy); margin-bottom: 12px;">🥤 Smoothie Power Post-Workout</h4>
+                <ul style="color: #666; padding-left: 20px; line-height: 1.8;">
+                    <li>1 scoop proteína (chocolate o vainilla)</li>
+                    <li>1 plátano congelado</li>
+                    <li>1 cuchara mantequilla de maní</li>
+                    <li>200ml leche de almendras</li>
+                    <li>Hielo al gusto</li>
+                </ul>
+                <p style="margin-top: 12px; color: var(--primary-blue); font-weight: 600;">Macros: 35g proteína, 40g carbos, 12g grasa</p>
+            </div>
+            
+            <div style="background: var(--light-blue); border-radius: 15px; padding: 25px;">
+                <h4 style="color: var(--dark-navy); margin-bottom: 12px;">🍳 Muffins de Huevo Prep</h4>
+                <ul style="color: #666; padding-left: 20px; line-height: 1.8;">
+                    <li>6 huevos batidos</li>
+                    <li>Espinaca, pimiento, cebolla picados</li>
+                    <li>Queso bajo en grasa</li>
+                    <li>Hornea 20 min a 180°C en moldes</li>
+                </ul>
+                <p style="margin-top: 12px; color: var(--primary-blue); font-weight: 600;">Prep: Haz 12 el domingo, come toda la semana</p>
+            </div>
+            
+            <div style="background: var(--light-blue); border-radius: 15px; padding: 25px;">
+                <h4 style="color: var(--dark-navy); margin-bottom: 12px;">🍌 Energy Balls Sin Hornear</h4>
+                <ul style="color: #666; padding-left: 20px; line-height: 1.8;">
+                    <li>1 taza avena</li>
+                    <li>1/2 taza mantequilla de maní natural</li>
+                    <li>1/3 taza miel</li>
+                    <li>1/4 taza chispas chocolate dark</li>
+                    <li>Forma bolitas y refrigera</li>
+                </ul>
+                <p style="margin-top: 12px; color: var(--primary-blue); font-weight: 600;">Perfecto: Pre-workout snack 30 min antes</p>
+            </div>
+        </div>
+        
+        <div class="page-footer">
+            Gym Glow-Up © 2025 | Página 9
+        </div>
+    </div>
+
+    <!-- PÁGINA 10: FAQ Y CIERRE -->
+    <div class="page content-page">
+        <div class="page-header">
+            <h2>Preguntas Frecuentes</h2>
+            <div class="page-number">10</div>
+        </div>
+        
+        <div style="margin: 30px 0;">
+            <div style="background: white; border-left: 4px solid var(--primary-blue); padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+                <h4 style="color: var(--dark-navy); margin-bottom: 10px;">❓ ¿Qué pasa si me salto una semana?</h4>
+                <p style="color: #666; line-height: 1.7;">La vida pasa. Si pierdes 1-3 días, simplemente retoma donde lo dejaste. Si pierdes una semana completa, repite la última semana que hiciste antes de continuar. No te castigues, solo vuelve.</p>
+            </div>
+            
+            <div style="background: white; border-left: 4px solid var(--primary-blue); padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+                <h4 style="color: var(--dark-navy); margin-bottom: 10px;">❓ ¿Necesito suplementos?</h4>
+                <p style="color: #666; line-height: 1.7;">NO son obligatorios. Lo único realmente útil: proteína en polvo para conveniencia (si no alcanzas tu meta con comida) y creatina (5g/día) para fuerza. Todo lo demás es opcional.</p>
+            </div>
+            
+            <div style="background: white; border-left: 4px solid var(--primary-blue); padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+                <h4 style="color: var(--dark-navy); margin-bottom: 10px;">❓ ¿Y si no veo resultados inmediatos?</h4>
+                <p style="color: #666; line-height: 1.7;">Los cambios REALES toman 4-6 semanas mínimo. Tu cerebro tarda en procesar lo que tu cuerpo ya está logrando. Confía en el proceso, toma fotos mensuales, y mide progreso en pesos levantados, no solo en el espejo.</p>
+            </div>
+            
+            <div style="background: white; border-left: 4px solid var(--primary-blue); padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+                <h4 style="color: var(--dark-navy); margin-bottom: 10px;">❓ ¿Puedo hacer cardio adicional?</h4>
+                <p style="color: #666; line-height: 1.7;">Sí, pero moderado. 2-3 sesiones de 20-30 min cardio de baja intensidad (caminata, bici) está bien. Evita cardio extremo que interfiera con recuperación muscular.</p>
+            </div>
+        </div>
+        
+        <h3 style="margin-top: 40px;">Tu Historia Continúa</h3>
+        
+        <div style="background: linear-gradient(135deg, var(--accent-pink) 0%, var(--light-blue) 100%); border-radius: 20px; padding: 35px; margin: 25px 0;">
+            <h4 style="color: var(--dark-navy); margin-bottom: 15px; font-size: 22px;">✨ De Mi Gym a Tu Gym</h4>
+            <p style="color: #444; line-height: 1.8; margin-bottom: 15px;">Creé este programa porque yo también estuve donde tú estás. A los 27, buscaba algo real, sostenible, hecho para mujeres reales con vidas reales. No programas de Instagram con expectativas imposibles.</p>
+            <p style="color: #444; line-height: 1.8;">Este programa es mi rutina adaptada para ti. Cada ejercicio lo he probado. Cada progresión funciona. Y ahora es tuyo.</p>
+        </div>
+        
+        <div style="text-align: center; margin: 40px 0;">
+            <h3 style="color: var(--primary-blue); margin-bottom: 15px;">¿Lista Para Tu Glow-Up?</h3>
+            <p style="color: #666; margin-bottom: 25px; font-size: 16px;">Comparte tu progreso, inspira a otras, y celebra cada victoria.</p>
+            
+            <div style="background: white; border: 3px solid var(--primary-blue); border-radius: 15px; padding: 25px; display: inline-block;">
+                <p style="color: var(--dark-navy); font-size: 14px; margin-bottom: 8px;">Etiquétanos en redes:</p>
+                <p style="color: var(--primary-blue); font-weight: 700; font-size: 18px;">#GymGlowUp #MiFuerzaReal</p>
+            </div>
+        </div>
+        
+        <div style="background: var(--dark-navy); color: white; border-radius: 15px; padding: 30px; text-align: center; margin-top: 40px;">
+            <h4 style="color: white; margin-bottom: 15px;">💪 Frase Final</h4>
+            <p style="font-size: 18px; line-height: 1.7; opacity: 0.95;">"No se trata de ser perfecta. Se trata de ser más fuerte que ayer. Cada día, cada rep, cada elección. Eres imparable."</p>
+        </div>
+        
+        <div class="page-footer" style="color: white;">
+            Gym Glow-Up © 2025 | Página 10 | ¡Gracias por confiar en este viaje!</div>
+    </div>
+
+</body>
+</html>
